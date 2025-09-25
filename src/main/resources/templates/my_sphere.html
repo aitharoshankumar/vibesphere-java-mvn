@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <th:block th:replace="fragments/header :: *"></th:block>
+
+  <div class="card mb-4">
+    <div class="banner" th:style="${userProfile.bannerUrl != null} ? 'background-image:url(' + ${userProfile.bannerUrl} + ')' : ''"></div>
+    <div class="card-body text-center">
+      <img th:src="${userProfile.profilePicUrl != null} ? ${userProfile.profilePicUrl} : '/images/default-avatar.png'" class="rounded-circle profile-pic mb-2" alt="profile">
+      <h3 th:text="${userProfile.fullName}"></h3>
+      <p class="text-muted">@<span th:text="${userProfile.username}"></span></p>
+      <p th:text="${userProfile.email}"></p>
+    </div>
+  </div>
+
+  <!-- list vibes by this user -->
+  <div th:each="vibe : ${userProfile.vibes}" class="card mb-3">
+    <div class="card-body">
+      <p th:text="${vibe.caption}"></p>
+      <div th:if="${vibe.mediaUrl != null}">
+        <img th:if="${vibe.mediaType == 'image'}" th:src="${vibe.mediaUrl}" class="img-fluid">
+        <video th:if="${vibe.mediaType == 'video'}" controls class="w-100"><source th:src="${vibe.mediaUrl}"/></video>
+      </div>
+    </div>
+  </div>
+
+  <th:block th:replace="fragments/footer :: *"></th:block>
+</html>

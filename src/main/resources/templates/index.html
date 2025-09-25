@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <th:block th:replace="fragments/header :: *"></th:block>
+
+  <div class="row">
+    <div class="col-md-4">
+      <!-- Profile preview -->
+      <div class="card mb-4 profile-card">
+        <div class="banner" th:style="${me != null && me.bannerUrl != null} ? 'background-image:url(' + ${me.bannerUrl} + ')' : ''"></div>
+        <div class="card-body text-center">
+          <img th:src="${me != null && me.profilePicUrl != null} ? ${me.profilePicUrl} : '/images/default-avatar.png'" class="rounded-circle profile-pic mb-2" alt="profile">
+          <h5 th:text="${me != null ? me.fullName : 'Welcome, guest'}"></h5>
+          <p class="text-muted">@<span th:text="${me != null ? me.username : 'guest'}"></span></p>
+        </div>
+      </div>
+
+      <div class="card p-3 mb-4">
+        <h6>Vibe Tips</h6>
+        <p class="small">Post pics & vids, like (mocha) ☕ other vibes, and keep the community lit 🔥</p>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">VibeFeed</h3>
+        <a class="btn btn-sm btn-primary" href="/create-vibe">Create Vibe</a>
+      </div>
+
+      <div th:each="vibe : ${vibes}" class="card mb-3 vibe-card">
+        <div class="card-body">
+          <div class="d-flex">
+            <img th:src="${vibe.author.profilePicUrl != null} ? ${vibe.author.profilePicUrl} : '/images/default-avatar.png'" width="48" height="48" class="rounded-circle me-2">
+            <div>
+              <strong th:text="${vibe.author.fullName}"></strong>
+              <div class="text-muted small">@<span th:text="${vibe.author.username}"></span> • <span th:text="${#temporals.format(vibe.createdAt, 'dd MMM yyyy HH:mm')}"></span></div>
+            </div>
+          </div>
+
+          <p class="mt-3" th:text="${vibe.caption}"></p>
+
+          <div th:if="${vibe.mediaUrl != null}" class="media-area mb-2">
+            <img th:if="${vibe.mediaType == 'image'}" th:src="${vibe.mediaUrl}" class="img-fluid rounded" alt="vibe media">
+            <video th:if="${vibe.mediaType == 'video'}" controls class="w-100 rounded">
+              <source th:src="${vibe.mediaUrl}" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <div class="d-flex align-items-center">
+            <button class="btn btn-outline-primary btn-sm me-2 mocha-btn" th:data-id="${vibe.id}">☕ Mocha <span class="mocha-count" th:text="${vibe.mochas != null ? ${vibe.mochas.size()} : 0}"></span></button>
+            <button class="btn btn-outline-secondary btn-sm me-2" data-bs-toggle="collapse" th:data-bs-target="'#comments-'+${vibe.id}">Comments</button>
+          </div>
+
+          <div class="collapse mt-3" th:id="'comments-'+${vibe.id}">
+            <div th:each="c : ${vibe.comments}" class="border p-2 rounded mb-2">
+              <strong th:text="${c.author.fullName}"></strong> <span class="text-muted small">@<span th:text="${c.author.username}"></span></span>
+              <div th:text="${c.text}"></div>
+            </div>
+            <form class="comment-form" th:data-id="${vibe.id}">
+              <div class="input-group">
+                <input type="text" name="text" class="form-control" placeholder="Write a comment...">
+                <button class="btn btn-primary" type="submit">Comment</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <th:block th:replace="fragments/footer :: *"></th:block>
+</html>

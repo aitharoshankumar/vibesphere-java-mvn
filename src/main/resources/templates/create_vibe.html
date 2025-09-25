@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <th:block th:replace="fragments/header :: *"></th:block>
+
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card p-4">
+        <h4>Create a Vibe ✨</h4>
+        <form action="/create-vibe" method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Caption</label>
+            <textarea name="caption" class="form-control" rows="3" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Upload image or video</label>
+            <input type="file" name="media" accept="image/*,video/*" class="form-control">
+          </div>
+          <button class="btn btn-success">Post Vibe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <th:block th:replace="fragments/footer :: *"></th:block>
+</html>
